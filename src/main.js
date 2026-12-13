@@ -216,10 +216,10 @@ const state = {
   showWhitespace: initPrefs.showWhitespace ?? true,
   showLineNums: initPrefs.showLineNums ?? false,
   wordWrap: initPrefs.wordWrap ?? true,
-  fontSize: Number(initPrefs.fontSize) || 13.5,
+  fontSize: Number(initPrefs.fontSize) || 14.5,
   theme: initTheme,
   palette: initPalette,
-  inspectorWidth: Number(initPrefs.inspectorWidth) || 376,
+  inspectorWidth: Number(initPrefs.inspectorWidth) || 390,
 
   activeNodeId: null,
   activeMatchIdx: -1,
@@ -586,20 +586,20 @@ function applyThemeTokens() {
     rootEl.setAttribute('data-theme', state.theme);
     try { localStorage.setItem('neon_regex_theme', state.theme); } catch {}
     const metaTc = document.getElementById('meta-theme-color');
-    if (metaTc) metaTc.setAttribute('content', state.theme === 'dark' ? '#0c1118' : '#eef2f6');
+    if (metaTc) metaTc.setAttribute('content', state.theme === 'dark' ? '#10141b' : '#e8eef4');
   }
   if (rootEl.getAttribute('data-palette') !== state.palette) {
     rootEl.setAttribute('data-palette', state.palette);
     try { localStorage.setItem('neon_regex_palette', state.palette); } catch {}
   }
   const fsVal = `${state.fontSize}px`;
-  if (state.fontSize !== 13.5 || rootEl.style.getPropertyValue('--editor-font-size')) {
+  if (state.fontSize !== 14.5 || rootEl.style.getPropertyValue('--editor-font-size')) {
     if (rootEl.style.getPropertyValue('--editor-font-size') !== fsVal) {
       rootEl.style.setProperty('--editor-font-size', fsVal);
     }
   }
   const iwVal = `${state.inspectorWidth}px`;
-  if (state.inspectorWidth !== 380 || rootEl.style.getPropertyValue('--inspector-w')) {
+  if (state.inspectorWidth !== 390 || rootEl.style.getPropertyValue('--inspector-w')) {
     if (rootEl.style.getPropertyValue('--inspector-w') !== iwVal) {
       rootEl.style.setProperty('--inspector-w', iwVal);
     }
@@ -945,16 +945,16 @@ function renderEditorCenterHtml() {
       }
       <div class="editor-statusbar">
         <div class="statusbar-group">
-          <button type="button" class="icon-btn ${state.findOpen ? 'is-active' : ''}" style="width:24px;height:24px;" data-action="toggle-find" title="${escapeHtml(t('editor.findBtn'))}" aria-label="${escapeHtml(t('editor.findBtn'))}">${icon('search', 13)}</button>
-          <button type="button" class="btn btn-sm btn-ghost ${state.showWhitespace ? 'is-active' : ''}" style="min-height:22px;padding:0 6px;font-size:11px;color:${state.showWhitespace ? 'var(--accent)' : 'var(--text-muted)'};" data-action="toggle-ws" title="${escapeHtml(t('editor.showWhitespace'))}">·↵</button>
-          <button type="button" class="btn btn-sm btn-ghost" style="min-height:22px;padding:0 6px;font-size:11px;color:${state.showLineNums ? 'var(--accent)' : 'var(--text-muted)'};" data-action="toggle-linenums" title="${escapeHtml(t('editor.showLineNums'))}">123</button>
+          <button type="button" class="icon-btn ${state.findOpen ? 'is-active' : ''}" style="width:26px;height:26px;" data-action="toggle-find" title="${escapeHtml(t('editor.findBtn'))}" aria-label="${escapeHtml(t('editor.findBtn'))}">${icon('search', 14)}</button>
+          <button type="button" class="btn btn-sm btn-ghost ${state.showWhitespace ? 'is-active' : ''}" style="min-height:24px;padding:0 7px;font-size:12px;color:${state.showWhitespace ? 'var(--accent)' : 'var(--text-secondary)'};" data-action="toggle-ws" title="${escapeHtml(t('editor.showWhitespace'))}">·↵</button>
+          <button type="button" class="btn btn-sm btn-ghost" style="min-height:24px;padding:0 7px;font-size:12px;color:${state.showLineNums ? 'var(--accent)' : 'var(--text-secondary)'};" data-action="toggle-linenums" title="${escapeHtml(t('editor.showLineNums'))}">123</button>
         </div>
-        <div class="statusbar-group mono" style="font-size:11px;">
+        <div class="statusbar-group mono" style="font-size:12px;">
           <span id="cursor-pos-label">${escapeHtml(t('editor.lineCol', lc))}</span>
           <span>·</span>
           <span id="char-count-label">${activeInp.text.length.toLocaleString()} ch</span>
           <span>·</span>
-          <button type="button" style="font-family:var(--font-mono);font-size:11px;color:var(--text-secondary);" data-action="toggle-eol" title="Toggle LF / CRLF">${state.eol}</button>
+          <button type="button" style="font-family:var(--font-mono);font-size:12px;color:var(--text-primary);" data-action="toggle-eol" title="Toggle LF / CRLF">${state.eol}</button>
         </div>
       </div>
     </section>

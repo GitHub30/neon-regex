@@ -352,3 +352,52 @@ describe('i18n Completeness Across All 5 Languages (ja, en, zh, ko, vi)', () => 
     }
   });
 });
+
+describe('Readability & WCAG Contrast Guards', () => {
+  const hexToLum = (hex) => {
+    const h = hex.replace('#', '');
+    const rgb = [0, 2, 4].map((i) => {
+      const c = parseInt(h.slice(i, i + 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+  };
+  const contrastRatio = (a, b) => {
+    const la = hexToLum(a);
+    const lb = hexToLum(b);
+    return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+  };
+
+  it('resets <mark> user-agent black text color so match highlights remain readable in dark mode', () => {
+    const baseCss = readFileSync(join(process.cwd(), 'src/styles/base.css'), 'utf8');
+    const compCss = readFileSync(join(process.cwd(), 'src/styles/components.css'), 'utf8');
+    expect(baseCss).toMatch(/mark\s*\{[^}]*color:\s*inherit/);
+    expect(compCss).toMatch(/\.m-hl\s*\{[^}]*color:\s*var\(--text-primary\)/);
+  });
+
+  it('meets WCAG AAA (>= 7:1) for primary/secondary/muted text and syntax tokens on editor surfaces', () => {
+    const tokensCss = readFileSync(join(process.cwd(), 'src/styles/tokens.css'), 'utf8');
+    const extractBlock = (selector) => {
+      const idx = tokensCss.indexOf(selector);
+      const start = tokensCss.indexOf('{', idx);
+      const end = tokensCss.indexOf('}', start);
+      const block = tokensCss.slice(start, end);
+      const map = {};
+      for (const m of block.matchAll(/(--[a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{6})\s*;/g)) {
+        map[m[1]] = m[2];
+      }
+      return map;
+    };
+
+    const dark = extractBlock("html[data-theme='dark']");
+    for (const key of ['--text-primary', '--text-secondary', '--text-muted', '--syn-literal', '--syn-escape', '--syn-class', '--syn-quant', '--syn-anchor', '--syn-alt', '--syn-nc', '--g1', '--g2', '--g3', '--g4', '--g5', '--g6']) {
+      expect(contrastRatio(dark[key], dark['--bg-input']), `dark ${key} vs --bg-input`).toBeGreaterThanOrEqual(7.0);
+    }
+
+    const light = extractBlock("html[data-theme='light']");
+    for (const key of ['--text-primary', '--text-secondary', '--text-muted', '--syn-literal', '--syn-quant', '--syn-anchor', '--syn-alt', '--syn-nc']) {
+      expect(contrastRatio(light[key], light['--bg-input']), `light ${key} vs --bg-input`).toBeGreaterThanOrEqual(5.5);
+    }
+  });
+});
+
