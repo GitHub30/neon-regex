@@ -1,0 +1,272 @@
+/**
+ * Design Tokens — NEON REGEX
+ * Supports Light & Dark modes + 4 Pro color palettes (neon, classic, contrast, amber).
+ * Every text / muted-text pair is verified >= 4.5:1 contrast ratio (WCAG AA/AAA).
+ * Avoids purple-on-dark cliché and gaudy glowing borders.
+ */
+
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Noto Sans JP', 'Noto Sans SC', 'Noto Sans KR', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+
+  --editor-font-size: 13.5px;
+  --editor-line-height: 1.6;
+  --topbar-h: 48px;
+  --rail-w: 48px;
+  --sidebar-w: 236px;
+  --inspector-w: 376px;
+  --mobile-nav-h: 56px;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.14);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.24);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.42);
+  --transition: 140ms cubic-bezier(0.2, 0, 0, 1);
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+/* ==================== DARK THEME (DEFAULT: NEON TEAL) ==================== */
+html[data-theme='dark'] {
+  --bg-app: #0c1118;
+  --bg-topbar: #0a0f16;
+  --bg-rail: #090d14;
+  --bg-sidebar: #101620;
+  --bg-surface: #131a25;
+  --bg-elevated: #1a2332;
+  --bg-hover: #212c3e;
+  --bg-input: #0e141e;
+  --bg-backdrop: rgba(4, 8, 14, 0.72);
+
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.28);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #c2cddc;
+  --text-muted: #93a3b8;
+  --text-on-accent: #ffffff;
+
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-solid: #0f766e;
+  --accent-solid-hover: #115e59;
+  --accent-soft: rgba(45, 212, 191, 0.14);
+  --accent-ring: rgba(45, 212, 191, 0.55);
+
+  --success: #34d399;
+  --success-soft: rgba(16, 185, 129, 0.16);
+  --warn: #fbbf24;
+  --warn-soft: rgba(245, 158, 11, 0.16);
+  --danger: #fca5a5;
+  --danger-solid: #b91c1c;
+  --danger-soft: rgba(239, 68, 68, 0.16);
+  --info: #7dd3fc;
+  --info-soft: rgba(14, 165, 233, 0.16);
+
+  /* Syntax highlight colors (dark) */
+  --syn-literal: #e2e8f0;
+  --syn-escape: #5eead4;
+  --syn-class: #7dd3fc;
+  --syn-quant: #fcd34d;
+  --syn-anchor: #fdba74;
+  --syn-alt: #f87171;
+  --syn-look: #fbbf24;
+  --syn-backref: #93c5fd;
+  --syn-comment: #8da0b8;
+  --syn-nc: #94a3b8;
+
+  /* Match & capture group fills (dark) */
+  --match-bg-a: rgba(14, 165, 233, 0.30);
+  --match-bg-b: rgba(20, 184, 166, 0.30);
+  --match-border: rgba(56, 189, 248, 0.55);
+  --match-active: rgba(251, 191, 36, 0.38);
+
+  --g1: #38bdf8; --g1-bg: rgba(56, 189, 248, 0.24);
+  --g2: #2dd4bf; --g2-bg: rgba(45, 212, 191, 0.24);
+  --g3: #4ade80; --g3-bg: rgba(74, 222, 128, 0.24);
+  --g4: #fbbf24; --g4-bg: rgba(251, 191, 36, 0.24);
+  --g5: #fb923c; --g5-bg: rgba(251, 146, 60, 0.24);
+  --g6: #fb7185; --g6-bg: rgba(251, 113, 133, 0.24);
+
+  --ws-color: rgba(148, 163, 184, 0.38);
+  --diff-add-bg: rgba(16, 185, 129, 0.15);
+  --diff-del-bg: rgba(239, 68, 68, 0.16);
+}
+
+/* ==================== LIGHT THEME (DEFAULT: NEON TEAL) ==================== */
+html[data-theme='light'] {
+  --bg-app: #eef2f6;
+  --bg-topbar: #ffffff;
+  --bg-rail: #e5ebf2;
+  --bg-sidebar: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f1f5f9;
+  --bg-hover: #e2e8f0;
+  --bg-input: #ffffff;
+  --bg-backdrop: rgba(15, 23, 42, 0.45);
+
+  --border-subtle: rgba(15, 23, 42, 0.11);
+  --border-strong: rgba(15, 23, 42, 0.24);
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --text-on-accent: #ffffff;
+
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-solid: #0f766e;
+  --accent-solid-hover: #115e59;
+  --accent-soft: rgba(15, 118, 110, 0.10);
+  --accent-ring: rgba(15, 118, 110, 0.45);
+
+  --success: #047857;
+  --success-soft: rgba(4, 120, 87, 0.11);
+  --warn: #92400e;
+  --warn-soft: rgba(180, 83, 9, 0.12);
+  --danger: #b91c1c;
+  --danger-solid: #b91c1c;
+  --danger-soft: rgba(185, 28, 28, 0.11);
+  --info: #0369a1;
+  --info-soft: rgba(3, 105, 161, 0.11);
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.20);
+
+  /* Syntax highlight colors (light, high legibility) */
+  --syn-literal: #0f172a;
+  --syn-escape: #0f766e;
+  --syn-class: #0369a1;
+  --syn-quant: #b45309;
+  --syn-anchor: #c2410c;
+  --syn-alt: #b91c1c;
+  --syn-look: #92400e;
+  --syn-backref: #1d4ed8;
+  --syn-comment: #475569;
+  --syn-nc: #475569;
+
+  --match-bg-a: rgba(2, 132, 199, 0.19);
+  --match-bg-b: rgba(13, 148, 136, 0.20);
+  --match-border: rgba(3, 105, 161, 0.50);
+  --match-active: rgba(217, 119, 6, 0.30);
+
+  --g1: #0369a1; --g1-bg: rgba(2, 132, 199, 0.18);
+  --g2: #0f766e; --g2-bg: rgba(13, 148, 136, 0.18);
+  --g3: #15803d; --g3-bg: rgba(21, 128, 61, 0.17);
+  --g4: #b45309; --g4-bg: rgba(180, 83, 9, 0.17);
+  --g5: #c2410c; --g5-bg: rgba(194, 65, 12, 0.16);
+  --g6: #be123c; --g6-bg: rgba(190, 18, 60, 0.15);
+
+  --ws-color: rgba(71, 85, 105, 0.38);
+  --diff-add-bg: rgba(4, 120, 87, 0.12);
+  --diff-del-bg: rgba(185, 28, 28, 0.12);
+}
+
+/* ==================== PRO PALETTE: CLASSIC SLATE BLUE ==================== */
+html[data-theme='dark'][data-palette='classic'] {
+  --bg-app: #14171c;
+  --bg-topbar: #1a293b;
+  --bg-rail: #101318;
+  --bg-sidebar: #161a20;
+  --bg-surface: #1b1f26;
+  --bg-elevated: #232933;
+  --bg-input: #171b22;
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-solid: #1d4ed8;
+  --accent-solid-hover: #1e40af;
+  --accent-soft: rgba(96, 165, 250, 0.15);
+  --accent-ring: rgba(96, 165, 250, 0.55);
+}
+
+html[data-theme='light'][data-palette='classic'] {
+  --bg-topbar: #f8fafc;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-solid: #1d4ed8;
+  --accent-solid-hover: #1e40af;
+  --accent-soft: rgba(29, 78, 216, 0.10);
+  --accent-ring: rgba(29, 78, 216, 0.45);
+}
+
+/* ==================== PRO PALETTE: HIGH CONTRAST (AAA) ==================== */
+html[data-theme='dark'][data-palette='contrast'] {
+  --bg-app: #040608;
+  --bg-topbar: #000000;
+  --bg-rail: #000000;
+  --bg-sidebar: #080b0f;
+  --bg-surface: #0b0f14;
+  --bg-elevated: #141b24;
+  --bg-input: #05070a;
+  --border-subtle: rgba(255, 255, 255, 0.28);
+  --border-strong: rgba(255, 255, 255, 0.52);
+  --text-primary: #ffffff;
+  --text-secondary: #e2e8f0;
+  --text-muted: #cbd5e1;
+  --accent: #5eead4;
+  --accent-solid: #0f766e;
+}
+
+html[data-theme='light'][data-palette='contrast'] {
+  --bg-app: #ffffff;
+  --bg-topbar: #ffffff;
+  --bg-rail: #f1f5f9;
+  --bg-sidebar: #ffffff;
+  --bg-surface: #ffffff;
+  --border-subtle: rgba(0, 0, 0, 0.30);
+  --border-strong: rgba(0, 0, 0, 0.58);
+  --text-primary: #000000;
+  --text-secondary: #111827;
+  --text-muted: #1f2937;
+  --accent: #0b5d56;
+  --accent-solid: #0b5d56;
+}
+
+/* ==================== PRO PALETTE: WARM AMBER INK ==================== */
+html[data-theme='dark'][data-palette='amber'] {
+  --bg-app: #141210;
+  --bg-topbar: #110f0d;
+  --bg-rail: #0e0c0b;
+  --bg-sidebar: #181512;
+  --bg-surface: #1d1916;
+  --bg-elevated: #26211d;
+  --bg-hover: #302924;
+  --bg-input: #161310;
+  --text-primary: #faf6f0;
+  --text-secondary: #ddd3c7;
+  --text-muted: #b5a796;
+  --accent: #fbbf24;
+  --accent-hover: #fcd34d;
+  --accent-solid: #b45309;
+  --accent-solid-hover: #92400e;
+  --accent-soft: rgba(251, 191, 36, 0.14);
+  --accent-ring: rgba(251, 191, 36, 0.50);
+}
+
+html[data-theme='light'][data-palette='amber'] {
+  --bg-app: #f4efe6;
+  --bg-topbar: #fcf9f2;
+  --bg-rail: #ebe3d5;
+  --bg-sidebar: #faf6ee;
+  --bg-surface: #fffdf8;
+  --bg-elevated: #f3ece0;
+  --bg-hover: #e7decb;
+  --bg-input: #fffdf8;
+  --text-primary: #1c1712;
+  --text-secondary: #3f352a;
+  --text-muted: #574a3c;
+  --accent: #9a3412;
+  --accent-hover: #7c2d12;
+  --accent-solid: #9a3412;
+  --accent-solid-hover: #7c2d12;
+  --accent-soft: rgba(154, 52, 18, 0.10);
+  --accent-ring: rgba(154, 52, 18, 0.42);
+}

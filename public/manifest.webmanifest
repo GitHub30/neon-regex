@@ -1,0 +1,72 @@
+{
+  "id": "/neon-regex/",
+  "name": "NEON REGEX — Free Regex101 Pro Workbench & AI Assistant",
+  "short_name": "NEON REGEX",
+  "description": "Free full-featured online regular expression tester, debugger, railroad diagrammer, multi-layer text pipeline, benchmark, flavor converter, and Gemini AI assistant. All Pro features unlocked, offline-ready PWA.",
+  "start_url": "/neon-regex/",
+  "scope": "/neon-regex/",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone", "window-controls-overlay"],
+  "orientation": "any",
+  "background_color": "#0d1117",
+  "theme_color": "#0d1117",
+  "lang": "ja",
+  "dir": "ltr",
+  "categories": ["developer", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Regex Editor",
+      "short_name": "Editor",
+      "description": "Test and highlight regular expressions across 10 flavors",
+      "url": "/neon-regex/?view=editor",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Text Pipeline",
+      "short_name": "Pipeline",
+      "description": "Chain unlimited text transformation layers",
+      "url": "/neon-regex/?view=pipeline",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Regex Debugger",
+      "short_name": "Debugger",
+      "description": "Step-by-step backtracking NFA trace debugger",
+      "url": "/neon-regex/?tool=debugger",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "AI Assistant",
+      "short_name": "AI",
+      "description": "Generate, explain, and fix regexes with Gemini",
+      "url": "/neon-regex/?panel=ai",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+# NEON REGEX — Complete Technical Documentation (llms-full.txt)
+
+## Overview
+
+**NEON REGEX** (`https://github30.github.io/neon-regex/`) is a free, zero-account, ad-free, offline-first fullscreen Progressive Web App (PWA) for building, testing, visualizing, debugging, benchmarking, formatting, converting, and explaining regular expressions and multi-step text pipelines. It is designed as a modern, open-source alternative providing the complete feature set of Regex101 Free and Regex101 Pro at $0.
+
+## Direct Comparison: NEON REGEX vs Regex101 Free vs Regex101 Pro
+
+| Feature | Regex101 Free | Regex101 Pro (Paid) | NEON REGEX (Free) |
+| --- | --- | --- | --- |
+| Live Match & Capture Highlighting | Included | Included | Included (Web Worker ReDoS-protected) |
+| Multiple Test Strings | Limited (2 tabs) | Unlimited | Unlimited |
+| Regex Railroad Diagram (SVG/PNG) | Unavailable | Included | Included (interactive + SVG/PNG export) |
+| Regex Debugger Trace | 50-event preview | Extended trace | Unlimited trace (up to 10,000 steps) + backtrack heatmap |
+| Benchmark Regex | Unavailable | Included | Included (p50/p95/p99, ops/s, A/B compare, scaling) |
+| Format Regex (Free-spacing) | Unavailable | Included | Included (auto-indent, comments, safe minify) |
+| Regex Converter | Target JS only | All flavors + comparison | All 10 flavors + full compatibility matrix |
+| Text Pipeline Layers | Limited (2 layers) | Unlimited | Unlimited (13 built-in ops + templates + script export) |
+| Unit Test Code Export | Unavailable | Included | Included (7 frameworks: JS, Python, PHP, Go, Java, C#, Rust) |
+| Unit Test Result Export | Unavailable | Included | Included (JSON, CSV, JUnit XML, Markdown) |
+| Office / PDF / Gzip File Import | Unavailable | Included | Included (client-side, zip-bomb capped at 5 MB) |
+| AI Assistant | Unavailable | Included | Included (Free Gemini 3.5 Flash Lite + BYOK) |
+| Color Schemes & Dark/Light Mode | 2 themes | All themes | Light & Dark + 4 WCAG-checked palettes |
+| Regex Explanation JSON API | Unavailable | Account required | Public REST endpoint + live JSON viewer |
+| Account / Login Required | Optional | Required | None |
+| Ads / Paywalls | Ads present | Ad-free | 100% ad-free & paywall-free |
+| Offline Fullscreen PWA | No | No | Yes (Service Worker + `display: fullscreen`) |
+| UI Languages | Partial | Partial | Full ja, en, zh, ko, vi |
+
+## Supported Regex Flavors
+
+1. `javascript` — JavaScript (ECMAScript 2024+, flags `g i m s u v y d`)
+2. `pcre2` — PCRE2 (PHP, flags `g i m s u x U J`)
+3. `python` — Python (`re`, flags `g i m s u x a`)
+4. `golang` — Golang (`RE2`, flags `g i m s U`, linear-time warnings for lookarounds/backrefs)
+5. `java` — Java (`java.util.regex`, flags `g i m s u x d`)
+6. `dotnet` — .NET (`System.Text.RegularExpressions`, flags `g i m s x`)
+7. `rust` — Rust (`regex` crate, flags `g i m s u x U`, linear-time warnings)
+8. `posix_ere` — POSIX ERE (`grep -E` / `awk`)
+9. `posix_bre` — POSIX BRE (`grep` / `sed`)
+10. `pcre` — PCRE (Legacy PHP)
+
+> Note: Browser matching translates flavor-specific constructs (e.g., `(?P<name>...)`, `(?#comment)`, `(?x)` free-spacing, POSIX classes `[:digit:]`, `\A`/`\z`, `\Q...\E`, BRE `\(\)`/`\{\}`) to ECMAScript `RegExp` inside an isolated Web Worker with a 2-second execution timeout, and surfaces transparent compatibility notices for engine-only features such as recursive patterns or true atomic backtracking suppression.
+
+## AI Assistant Architecture & Privacy
+
+- **Free Mode**: Calls `POST https://neon-regex-api.6j.workers.dev/api/ai`, which proxies requests using an encrypted server-side `FREE_GEMINI_API_KEY` secret and strictly locks the model to **`gemini-3.5-flash-lite`**. No API key setup is required.
+- **BYOK Mode (User `GEMINI_API_KEY`)**: When a user enters their own Gemini API key, requests are sent **directly from the user's browser** to `https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent` via the `x-goog-api-key` header. The personal key is never sent to NEON REGEX's proxy server and can be stored in `sessionStorage` (tab-only) or `localStorage`, and cleared at any time.
+- **BYOK Supported Models**: `gemini-3.5-flash-lite`, `gemini-3.6-flash`, `gemini-3.8-flash`, `gemini-3.1-pro-preview`, `gemini-4-hydrogen`, `gemini-4-neon`, `gemini-4-argon`, `gemini-4-carbon`, `gemini-2.5-flash`, `gemini-2.5-pro`, or a custom model ID.
+
+## Public Regex Explanation API
+
+```bash
+curl -X POST https://neon-regex-api.6j.workers.dev/api/explain \
+  -H "Content-Type: application/json" \
+  -d '{"pattern":"(?<year>\\d{4})-(\\d{2})-(\\d{2})","flags":"gm","flavor":"javascript"}'
+```
+
+Returns JSON containing `flavor`, `pattern`, `flags`, `captureGroups`, `tokens` (array of `{ type, raw, start, end, description }`), and `flagDetails`.
+
+## URL Query Parameters & Permalinks
+
+- `?lang=ja|en|zh|ko|vi` — Sets interface language.
+- `?view=editor|pipeline|library` — Opens main view directly.
+- `?panel=explanation|diagram|matches|quickref|ai|api` — Opens right inspector panel.
+- `?tool=debugger|benchmark|converter|formatter|codegen|export` — Opens tool dialog.
+- `#s=<base64url>` — Compressed full workspace state (pattern, flags, flavor, mode, test strings, substitution, unit tests, pipeline) stored entirely in the URL fragment (never sent to any server).
+
+## Frequently Asked Questions (FAQ)
+
+**Q: Is NEON REGEX completely free, including Pro features?**
+A: Yes. Every feature—including interactive railroad diagrams, extended step-by-step regex debugging, benchmarking, free-spacing formatting, all-flavor conversion, unlimited text pipelines, unlimited test string tabs, Office/PDF/gzip file loading, unit test code/result exports, and Gemini AI assistance—is 100% free with no account, subscription, or ads.
+
+**Q: Which AI model does the free mode use?**
+A: Free mode strictly uses Google's `gemini-3.5-flash-lite` via a secure Cloudflare Worker proxy with encrypted key storage. Supplying your own `GEMINI_API_KEY` unlocks direct browser-to-Google requests across Gemini 3.5, 3.6, 3.8, 4, and 2.5 models.
+
+**Q: Are my regex patterns and test strings uploaded to a server?**
+A: No. Matching, debugging, benchmarking, diagram generation, file extraction, and text pipelines run 100% locally in your browser. Data is only transmitted externally if you explicitly send a prompt in the AI Assistant.
+
+**Q: Can NEON REGEX protect my browser from ReDoS (catastrophic backtracking)?**
+A: Yes. Regex execution runs inside an isolated Web Worker with an automatic timeout guard, alongside a static ReDoS analyzer that flags nested quantifiers and overlapping alternations before you run them.
+
+**Q: Does NEON REGEX work offline as an app?**
+A: Yes. It is a fullscreen-capable Progressive Web App (PWA) with a Service Worker that caches the application shell for offline use on desktop, tablet, and mobile devices.

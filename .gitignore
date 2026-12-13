@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.*
+*.local
+.wrangler/
+.DS_Store
+coverage/
+lighthouse-report*
+*.log

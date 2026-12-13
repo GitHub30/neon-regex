@@ -1,0 +1,25 @@
+# NEON REGEX
+
+> Free, open-source, offline-capable fullscreen PWA regular expression workbench offering all Regex101 Pro features at zero cost, with built-in Gemini 3.5 Flash Lite AI assistance and Bring-Your-Own-Key (BYOK) support.
+
+- Live App: https://github30.github.io/neon-regex/
+- Repository: https://github.com/GitHub30/neon-regex
+- Full LLM Reference: https://github30.github.io/neon-regex/llms-full.txt
+- Explanation API: POST https://neon-regex-api.6j.workers.dev/api/explain
+- Languages: Japanese (`ja`), English (`en`), Chinese (`zh`), Korean (`ko`), Vietnamese (`vi`)
+- Price: Free ($0, no account, no paywall, no ads)
+
+## Key Features (All Pro Features Included Free)
+
+- **10 Regex Flavors**: JavaScript (ECMAScript), PCRE2 (PHP), Python, Golang (RE2), Java, .NET (C#), Rust, POSIX ERE, POSIX BRE, PCRE (Legacy).
+- **Interactive Railroad Diagrams**: AST-driven SVG diagram with bidirectional hover/click linking and SVG/PNG export.
+- **Step-by-Step Regex Debugger**: Full backtracking NFA execution trace (up to 10,000+ steps, not capped at 50), live capture register snapshots, timeline scrubber, and backtrack heatmaps.
+- **Benchmark Regex & ReDoS Detection**: Web Worker latency percentiles (min/median/p95/p99/ops/sec), A/B pattern comparison, scaling growth curve, and static catastrophic backtracking analyzer.
+- **Format Regex**: AST-based free-spacing pretty-printer with auto-comments and safe minifier.
+- **All-Flavor Regex Converter**: Bidirectional conversion across all 10 flavors with compatibility matrix and warnings.
+- **Unlimited Text Pipeline**: Chain unlimited sequential transformation layers (regex replace, extract, filter, sort, dedupe, trim, case, encode/decode, JSON, CSV, slice) with diff view and JS/Python script export.
+- **Unlimited Test Strings & Multi-File Import**: Unlimited tabs plus drag-and-drop support for plain text, JSON, CSV, logs, `.gz` (gzip), `.docx`/`.xlsx`/`.pptx`/`.odt`, and PDF text extraction.
+- **Unit Tests with Code & Result Exports**: Export test results (JSON, CSV, JUnit XML, Markdown) and executable test suites (Vitest/Jest, pytest, PHPUnit, Go testing, JUnit 5, xUnit, Rust).
+- **Code Generator & Match Export**: 12 languages (JS, TS, Python, PHP, Go, Java, C#, Rust, Ruby, Swift, Kotlin, Bash) and 6 export formats (JSON, CSV, TSV, Text, Markdown, NDJSON).
+- **Gemini AI Assistant**: Free tier uses `gemini-3.5-flash-lite` via a secure Cloudflare Worker proxy; optional user-supplied `GEMINI_API_KEY` calls Google's Gemini API directly from the browser with selectable Gemini 2.5 / 3.x / 4 models.
+- **Privacy & Offline PWA**: All regex matching, debugging, diagrams, benchmarks, file extraction, and pipelines run 100% locally in the browser with zero tracking. URL permalink sharing compresses workspaces into the URL hash fragment.
