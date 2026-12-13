@@ -196,7 +196,7 @@ export async function sendGeminiChat({
     const data = await res.json().catch(() => null);
     if (!res.ok) {
       const msg = (data?.error?.message || `Gemini API HTTP ${res.status}`)
-        .replace(/AIza[0-9A-Za-z_-]{20,}/g, '[REDACTED]');
+        .replace(/(?:AIza|AQ\.)[0-9A-Za-z._-]{20,}/g, '[REDACTED]');
       const err = new Error(msg);
       if (res.status === 401 || res.status === 403 || /API key not valid|API_KEY_INVALID|API key expired/i.test(msg)) {
         err.code = 'BYOK_KEY_INVALID';

@@ -311,9 +311,10 @@ describe('Adversarial Security Checks (XSS, Prototype Pollution, Secret Leaks)',
     const rootDir = process.cwd();
     const secretPatterns = [
       /AIzaSy[0-9A-Za-z_-]{20,}/,
+      /AQ\.[0-9A-Za-z_-]{20,}/,
       /cfk_[0-9A-Za-z_-]{20,}/,
       /X-Auth-Key\s*:\s*["']?[A-Za-z0-9_-]{12,}/i,
-      /FREE_GEMINI_API_KEY\s*=\s*["']?AIza/i,
+      /FREE_GEMINI_API_KEY\s*=\s*["']?(?:AIza|AQ\.)/i,
     ];
     const scanDirs = ['src', 'public', 'worker', '.github'];
     const filesToCheck = ['index.html', 'package.json', 'vite.config.js'];

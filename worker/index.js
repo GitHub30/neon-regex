@@ -448,15 +448,20 @@ export default {
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(lockedModel)}:generateContent`;
 
       try {
-        const upstreamRes = await fetch(endpoint, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-goog-api-key': env.FREE_GEMINI_API_KEY,
-          },
-          body: JSON.stringify(upstreamPayload),
-          signal: AbortSignal.timeout(25000),
-        });
+        let upstreamRes = null;
+        for (let attempt = 0; attempt < 2; attempt++) {
+          upstreamRes = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-goog-api-key': env.FREE_GEMINI_API_KEY,
+            },
+            body: JSON.stringify(upstreamPayload),
+            signal: AbortSignal.timeout(22000),
+          });
+          if (upstreamRes.status !== 503 || attempt === 1) break;
+          await new Promise((r) => setTimeout(r, 900));
+        }
 
         const upstreamJson = await upstreamRes.json().catch(() => null);
         if (!upstreamRes.ok) {
@@ -491,7 +496,7 @@ export default {
           }
           const safeStatus = upstreamRes.status >= 500 ? 502 : upstreamRes.status;
           const safeMsg = (rawErr || 'Upstream Gemini request failed')
-            .replace(/AIza[0-9A-Za-z_-]{20,}/g, '[REDACTED]')
+            .replace(/(?:AIza|AQ\.)[0-9A-Za-z._-]{20,}/g, '[REDACTED]')
             .slice(0, 300);
           return jsonResponse({ error: safeMsg, model: lockedModel }, safeStatus, headers);
         }
