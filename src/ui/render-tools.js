@@ -561,6 +561,10 @@ function renderSettingsModal(state, t) {
       <label class="stat-label">${escapeHtml(t('settings.apiKeyLabel'))}
         <input id="set-api-key" type="password" autocomplete="off" spellcheck="false" class="field-input mono" style="margin-top:4px;" value="${escapeHtml(state.userApiKey)}" placeholder="${escapeHtml(t('settings.apiKeyPlaceholder'))}" />
       </label>
+      <div style="font-size:12px;color:var(--text-secondary);line-height:1.5;display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+        <span>${escapeHtml(t('settings.getKeyHint'))}</span>
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="font-weight:700;text-decoration:underline;">https://aistudio.google.com/apikey ↗</a>
+      </div>
       <div class="ut-grid">
         <label class="stat-label">${escapeHtml(t('settings.storageLabel'))}
           <select id="set-key-scope" class="field-select" style="margin-top:4px;">

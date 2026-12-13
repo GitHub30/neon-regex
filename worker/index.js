@@ -460,13 +460,39 @@ export default {
 
         const upstreamJson = await upstreamRes.json().catch(() => null);
         if (!upstreamRes.ok) {
-          const safeStatus = upstreamRes.status === 429 ? 429 : upstreamRes.status >= 500 ? 502 : upstreamRes.status;
-          const safeMsg =
-            upstreamRes.status === 429
-              ? 'Free tier quota temporarily reached. Please wait or enter your own GEMINI_API_KEY.'
-              : (upstreamJson?.error?.message || 'Upstream Gemini request failed')
-                  .replace(/AIza[0-9A-Za-z_-]{20,}/g, '[REDACTED]')
-                  .slice(0, 300);
+          const rawErr = String(upstreamJson?.error?.message || '');
+          const isKeyErr =
+            upstreamRes.status === 401 ||
+            upstreamRes.status === 403 ||
+            /API key not valid|API_KEY_INVALID|API key expired|invalid api key/i.test(rawErr);
+          if (isKeyErr) {
+            return jsonResponse(
+              {
+                code: 'FREE_KEY_UNAVAILABLE',
+                error:
+                  'Shared free Gemini API key is currently unavailable. Please get a free GEMINI_API_KEY at https://aistudio.google.com/apikey and enter it in Settings.',
+                model: lockedModel,
+              },
+              503,
+              headers
+            );
+          }
+          if (upstreamRes.status === 429) {
+            return jsonResponse(
+              {
+                code: 'FREE_KEY_QUOTA',
+                error:
+                  'Free tier quota temporarily reached. Please wait a moment or get a free GEMINI_API_KEY at https://aistudio.google.com/apikey.',
+                model: lockedModel,
+              },
+              429,
+              headers
+            );
+          }
+          const safeStatus = upstreamRes.status >= 500 ? 502 : upstreamRes.status;
+          const safeMsg = (rawErr || 'Upstream Gemini request failed')
+            .replace(/AIza[0-9A-Za-z_-]{20,}/g, '[REDACTED]')
+            .slice(0, 300);
           return jsonResponse({ error: safeMsg, model: lockedModel }, safeStatus, headers);
         }
 

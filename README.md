@@ -17,7 +17,7 @@ Free, offline-first, fullscreen PWA regular expression workbench unlocking every
 - **Code Generator & Match Exporter**: 12 programming languages + 6 match export formats (JSON, CSV, TSV, Plain Text, Markdown, HTML)
 - **Dual-Mode Gemini AI Assistant**:
   - **Free Mode**: Powered by `gemini-3.5-flash-lite` via an origin-restricted Cloudflare Worker proxy (no client-side secrets)
-  - **BYOK Mode**: Bring your own `GEMINI_API_KEY` (stored locally in `sessionStorage` or `localStorage`, sent directly from your browser to Google Gemini API) with selectable Gemini 2.5 / 3.x / 4 models
+  - **BYOK Mode**: Bring your own `GEMINI_API_KEY` (obtainable for free at https://aistudio.google.com/apikey; stored locally in `sessionStorage` or `localStorage`, sent directly from your browser to Google Gemini API) with selectable Gemini 2.5 / 3.x / 4 models
 - **5-Language UI**: Japanese (`ja`), English (`en`), Simplified Chinese (`zh`), Korean (`ko`), Vietnamese (`vi`) with crisp inline SVG country flags
 - **Themes & Accessibility**: Light/Dark modes + 4 WCAG-checked color palettes, responsive Mobile/Tablet/Desktop layouts, Lighthouse 100 across Performance, Accessibility, Best Practices, and SEO
 - **Fullscreen PWA + SEO/AIO/AEO/GEO/LLMO**: Offline-first Service Worker, `manifest.webmanifest` (`display: "fullscreen"`), OGP, JSON-LD structured data, `sitemap.xml`, `robots.txt`, `llms.txt`, and `llms-full.txt`

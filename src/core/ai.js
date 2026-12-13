@@ -197,7 +197,11 @@ export async function sendGeminiChat({
     if (!res.ok) {
       const msg = (data?.error?.message || `Gemini API HTTP ${res.status}`)
         .replace(/AIza[0-9A-Za-z_-]{20,}/g, '[REDACTED]');
-      throw new Error(msg);
+      const err = new Error(msg);
+      if (res.status === 401 || res.status === 403 || /API key not valid|API_KEY_INVALID|API key expired/i.test(msg)) {
+        err.code = 'BYOK_KEY_INVALID';
+      }
+      throw err;
     }
     const candidate = data?.candidates?.[0];
     const text = (candidate?.content?.parts || [])
@@ -231,7 +235,16 @@ export async function sendGeminiChat({
   });
   const data = await res.json().catch(() => null);
   if (!res.ok) {
-    throw new Error(data?.error || `Free AI proxy error (HTTP ${res.status})`);
+    const msg = data?.error || `Free AI proxy error (HTTP ${res.status})`;
+    const err = new Error(msg);
+    if (data?.code) {
+      err.code = data.code;
+    } else if (res.status === 429) {
+      err.code = 'FREE_KEY_QUOTA';
+    } else if (res.status === 503 || /API key not valid|API_KEY_INVALID|API key expired/i.test(msg)) {
+      err.code = 'FREE_KEY_UNAVAILABLE';
+    }
+    throw err;
   }
   return {
     text: data.text || '',

@@ -323,6 +323,7 @@ export function createActions(ctx) {
         state.aiMessages.push({
           role: 'error',
           text: err?.message || 'AI request failed',
+          code: err?.code || null,
         });
       }
     } finally {

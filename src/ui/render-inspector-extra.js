@@ -166,7 +166,13 @@ export function renderAiPanel(state, activeInput, t) {
     <div class="ai-msg ai-msg-model">
       <div style="font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--accent);">${icon('sparkle', 14)} ${escapeHtml(t('ai.title'))}</div>
       <div style="color:var(--text-secondary);">${escapeHtml(t('ai.welcome'))}</div>
-      <div style="font-size:11px;color:var(--text-muted);margin-top:6px;">${escapeHtml(t('ai.byokNote'))}</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:6px;line-height:1.5;">
+        ${escapeHtml(t('ai.byokNote'))}
+        <div style="margin-top:4px;">
+          ${escapeHtml(t('settings.getKeyHint'))}
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="font-weight:700;text-decoration:underline;">https://aistudio.google.com/apikey ↗</a>
+        </div>
+      </div>
       <div class="ai-chips">
         <button type="button" class="ai-chip" data-action="ai-chip" data-chip="gen">${escapeHtml(t('ai.chipGen'))}</button>
         <button type="button" class="ai-chip" data-action="ai-chip" data-chip="explain">${escapeHtml(t('ai.chipExplain'))}</button>
@@ -184,7 +190,26 @@ export function renderAiPanel(state, activeInput, t) {
         return `<div class="ai-msg ai-msg-user">${escapeHtml(m.text)}</div>`;
       }
       if (m.role === 'error') {
-        return `<div class="ai-msg ai-msg-error">${icon('alert', 14)} ${escapeHtml(m.text)}</div>`;
+        const isKeyRelated =
+          m.code === 'FREE_KEY_UNAVAILABLE' ||
+          m.code === 'FREE_KEY_QUOTA' ||
+          m.code === 'BYOK_KEY_INVALID' ||
+          /API key not valid|API_KEY_INVALID|API key expired|quota/i.test(m.text || '');
+        const friendlyMsg =
+          m.code === 'FREE_KEY_QUOTA'
+            ? t('ai.errFreeKeyQuota')
+            : m.code === 'BYOK_KEY_INVALID'
+              ? t('ai.errInvalidByokKey')
+              : isKeyRelated
+                ? t('ai.errFreeKeyUnavailable')
+                : m.text;
+        const recoveryHtml = isKeyRelated
+          ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+              <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" style="text-decoration:none;">${escapeHtml(t('ai.getKeyBtn'))} ↗</a>
+              <button type="button" class="btn btn-sm" data-action="open-modal" data-modal="settings">${icon('key', 13)} ${escapeHtml(t('ai.keyBtn'))}</button>
+            </div>`
+          : '';
+        return `<div class="ai-msg ai-msg-error"><div style="display:flex;align-items:flex-start;gap:6px;">${icon('alert', 15)}<span>${escapeHtml(friendlyMsg)}</span></div>${recoveryHtml}</div>`;
       }
 
       let actionCard = '';
