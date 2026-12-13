@@ -398,6 +398,9 @@ describe('Readability & WCAG Contrast Guards', () => {
     for (const key of ['--text-primary', '--text-secondary', '--text-muted', '--syn-literal', '--syn-quant', '--syn-anchor', '--syn-alt', '--syn-nc']) {
       expect(contrastRatio(light[key], light['--bg-input']), `light ${key} vs --bg-input`).toBeGreaterThanOrEqual(5.5);
     }
+    for (const key of ['--accent', '--success', '--warn', '--danger', '--info']) {
+      expect(contrastRatio(light[key], '#dbeae8'), `light ${key} vs blended soft pill`).toBeGreaterThanOrEqual(5.5);
+    }
   });
 });
 

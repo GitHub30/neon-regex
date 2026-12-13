@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'neon-regex-v1.0.2';
+const CACHE_VERSION = 'neon-regex-v1.0.3';
 const CORE_URLS = [
   './',
   './index.html',
